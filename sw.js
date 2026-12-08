@@ -1,6 +1,6 @@
 /* Lưu toàn bộ app vào máy ở lần mở đầu tiên; các lần sau chạy hoàn toàn không cần mạng.
    Sửa bất kỳ file nào trong ASSETS thì tăng VERSION để máy người dùng tải bản mới. */
-const VERSION = 1;
+const VERSION = 2;
 const CACHE_PREFIX = 'hoa-don-';
 const CACHE = `${CACHE_PREFIX}v${VERSION}`;
 const ASSETS = [

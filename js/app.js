@@ -5,7 +5,7 @@
   const $ = (selector) => document.querySelector(selector);
 
   // iPhone/iPad (iPadOS tự báo là Mac nhưng có màn hình cảm ứng). Trên iOS 27, lệnh in của trình duyệt
-  // không chạy khi mở app từ màn hình chính, nên trên iOS luôn in bằng file PDF qua bảng chia sẻ.
+  // không chạy khi mở app từ màn hình chính, nên trên iOS luôn in bằng file PDF.
   const IS_IOS =
     /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
@@ -207,13 +207,15 @@
   const invoiceButtons = document.querySelectorAll('#view-invoice [data-action="print"], #view-invoice [data-action="share"]');
   let invoiceJob = 0;
   let prepared = null; // { title, pages, file } của hóa đơn đang hiển thị
+  let pdfUrl = null; // blob URL của file PDF đang mở bằng trình xem PDF (iOS)
 
   $('#invoice-hint').hidden = !IS_IOS;
-  $('#share-button').hidden = IS_IOS; // trên iOS nút In đã mở bảng chia sẻ
 
   function enterInvoice(invoice) {
     const job = ++invoiceJob;
     prepared = null;
+    if (pdfUrl) URL.revokeObjectURL(pdfUrl);
+    pdfUrl = null;
     $('#invoice-title').textContent = invoice ? 'Hóa Đơn' : 'Hóa Đơn Trống';
     invoicePages.replaceChildren();
     setInvoiceStatus('Đang chuẩn bị hóa đơn…');
@@ -240,7 +242,7 @@
 
   function printInvoice() {
     if (IS_IOS) {
-      sharePdf();
+      openPdf();
       return;
     }
     // Tên tài liệu là tên file gợi ý khi chọn "Lưu dạng PDF" trong hộp thoại in.
@@ -248,6 +250,14 @@
     document.title = prepared.file.name.replace(/\.pdf$/, '');
     window.addEventListener('afterprint', () => (document.title = previousTitle), { once: true });
     window.print();
+  }
+
+  // iOS: mở file PDF trong trình xem PDF của máy. Nút chia sẻ ở đó có In (AirPrint) và các app nhận file PDF
+  // như iPrint&Scan, mà bảng chia sẻ của navigator.share không có (đã thử trên iPhone ngày 2026-12-08).
+  // window.open phải chạy ngay trong lần bấm, nếu không iOS chặn cửa sổ mới.
+  function openPdf() {
+    pdfUrl ??= URL.createObjectURL(prepared.file);
+    if (!window.open(pdfUrl, '_blank')) sharePdf();
   }
 
   // Bảng chia sẻ của máy: In (AirPrint), Lưu vào Tệp, Zalo, app của hãng máy in… Không có thì tải file về.

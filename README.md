@@ -37,7 +37,7 @@ Dữ liệu của app trên màn hình chính tách riêng với Safari: hãy lu
 
 Điện thoại và máy in phải cùng mạng Wi-Fi. Hóa đơn khổ **A5**, 20 dòng mỗi trang; đơn hơn 20 món in thành nhiều trang, tổng tiền ở trang cuối.
 
-- **iPhone/iPad:** bấm *In Hóa Đơn* → bảng chia sẻ hiện file PDF → chọn *In* → chọn máy in (AirPrint) → *In*. Máy in không hỗ trợ AirPrint: trong bảng chia sẻ chọn app của hãng máy in (Canon PRINT, HP Smart, Epson Smart Panel, Brother Mobile Connect…). Lý do đi qua PDF: từ iOS 27, lệnh in của trình duyệt không chạy khi mở web app từ màn hình chính.
+- **iPhone/iPad:** bấm *In Hóa Đơn* → hóa đơn mở dạng PDF → bấm nút *Chia sẻ* → chọn *In* → chọn máy in (AirPrint) → *In*. Máy in không hỗ trợ AirPrint, hoặc iPhone không tìm thấy máy in: trong bảng chia sẻ đó chọn app của hãng máy in (Brother iPrint&Scan, Canon PRINT, HP Smart, Epson Smart Panel…). *Chia sẻ PDF* gửi file qua Zalo, Lưu vào Tệp… Lý do đi qua PDF: từ iOS 27, lệnh in của trình duyệt không chạy khi mở web app từ màn hình chính. Lý do mở trình xem PDF thay vì bảng chia sẻ của web: bảng chia sẻ của web không có iPrint&Scan, còn bảng chia sẻ của trình xem PDF thì có (đã thử trên iPhone).
 - **Android / máy tính:** bấm *In Hóa Đơn* → hộp thoại in của máy → chọn máy in, khổ giấy A5. Không thấy máy in thì cài *Mopria Print Service* hoặc plugin in của hãng máy in từ CH Play. *Chia sẻ PDF* để gửi hóa đơn qua Zalo hoặc mở bằng app của hãng máy in.
 
 ## Định dạng đơn hàng
